@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Start | Твой первый шаг</title>
+    <style>
+        /* --- ЭСТЕТИКА И ДИЗАЙН (CSS) --- */
+        :root {
+            --bg-color: #1e1e2e;
+            --card-bg: #2b2b40;
+            --text-main: #cdd6f4;
+            --text-accent: #89b4fa; /* Мягкий синий */
+            --python-yellow: #f9e2af;
+            --python-blue: #89b4fa;
+            --success: #a6e3a1;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-code: 'Consolas', 'Courier New', monospace;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Контейнер для центрирования */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Заголовок */
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--python-blue), var(--python-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        /* Карточки с информацией */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            color: var(--python-yellow);
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* Блок кода */
+        .code-editor {
+            background-color: #11111b;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: var(--font-code);
+            position: relative;
+            border: 1px solid #45475a;
+        }
+
+        .code-keyword { color: #cba6f7; } /* print, def */
+        .code-string { color: #a6e3a1; }  /* "Текст" */
+        .code-comment { color: #6c7086; font-style: italic; }
+
+        /* Интерактивная часть */
+        button {
+            background-color: var(--python-blue);
+            color: #1e1e2e;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #b4befe;
+        }
+
+        #output {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #181825;
+            border-left: 4px solid var(--success);
+            font-family: var(--font-code);
+            display: none; /* Скрыто по умолчанию */
+        }
+
+        /* Список использований */
+        ul.uses-list {
+            list-style: none;
+            padding: 0;
+        }
+        ul.uses-list li {
+            background: rgba(137, 180, 250, 0.1);
+            margin: 10px 0;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border-left: 3px solid var(--python-blue);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 0.9rem;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Python Start 🐍</h1>
+            <p class="subtitle">Программирование — это проще, чем кажется.</p>
+        </header>
+
+        <section class="card">
+            <h2>Что такое Python?</h2>
+            <p>
+                Представь, что ты хочешь объяснить компьютеру, что ему делать, но компьютер понимает только нули и единицы. 
+                <strong>Python (Пайтон)</strong> — это переводчик. Ты пишешь команды простыми английскими словами, а Python переводит их в язык компьютера.
+            </p>
+            <p>Он популярен, потому что его код читается почти как обычный текст.</p>
+        </section>
+
+        <section class="card">
+            <h2>Что на нем можно сделать?</h2>
+            <ul class="uses-list">
+                <li>🤖 <strong>Искусственный интеллект:</strong> ChatGPT и другие нейросети написаны с помощью Python.</li>
+                <li>🌐 <strong>Веб-сайты:</strong> Серверная часть (Back-end) многих сайтов.</li>
+                <li>📊 <strong>Анализ данных:</strong> Построение графиков, прогнозов и работа с Excel.</li>
+                <li>⚙️ <strong>Автоматизация:</strong> Скучные задачи (например, переименовать 1000 файлов) скрипт сделает за секунду.</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>Твоя первая команда</h2>
+            <p>Самая главная команда для новичка — <code>print()</code>. Она просто выводит текст на экран.</p>
+            <p>В программировании принято начинать с фразы "Hello, World!".</p>
+            
+            <div class="code-editor">
+                <span class="code-comment"># Это код на Python.</span><br>
+                <span class="code-comment"># Нажми кнопку "Запустить", чтобы увидеть результат.</span><br><br>
+                <span class="code-keyword">print</span>(<span class="code-string">"Привет, мир! Я пишу код!"</span>)<br>
+                <span class="code-keyword">print</span>(<span class="code-string">"2 + 2 ="</span>, 2 + 2)
+            </div>
+
+            <button onclick="runCode()">▶ Запустить код</button>
+
+            <div id="output"></div>
+        </section>
+
+        <section class="card">
+            <h2>Понятие: Переменная 📦</h2>
+            <p>Переменная — это как коробка, на которую ты клеишь название. В эту коробку можно положить что угодно: число или текст.</p>
+            <div class="code-editor">
+                name = <span class="code-string">"Алекс"</span> <span class="code-comment"># Положили имя в коробку 'name'</span><br>
+                age = 15 <span class="code-comment"># Положили число в коробку 'age'</span><br><br>
+                <span class="code-keyword">print</span>(<span class="code-string">"Привет,"</span>, name)
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Простейший скрипт для симуляции работы Python
+        function runCode() {
+            const outputDiv = document.getElementById('output');
+            outputDiv.style.display = 'block';
+            outputDiv.innerHTML = '> Привет, мир! Я пишу код!<br>> 2 + 2 = 4';
+            
+            // Небольшая анимация мигания
+            outputDiv.style.opacity = 0;
+            setTimeout(() => {
+                outputDiv.style.transition = 'opacity 0.5s';
+                outputDiv.style.opacity = 1;
+            }, 50);
+        }
+    </script>
+</body>
+</html>
